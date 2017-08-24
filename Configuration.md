@@ -1,5 +1,3 @@
-# Configuration
-
 Configuration files are located in ./etc folder. There are the following configuration files:
 
 * config.js: main configuration file (database, host, port etc.)
