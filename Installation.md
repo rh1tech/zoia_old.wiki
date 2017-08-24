@@ -1,5 +1,3 @@
-# Installation
-
 To install Zoia on your server or desktop, you will need the following prerequisites:
 
 * Node.js version 7 and later
