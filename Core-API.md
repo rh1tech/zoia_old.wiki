@@ -2,7 +2,7 @@ Zoia provides several core modules which could help you in your development.
 Those modules are actively used in modules provided by default and could be also used by developers for third-party modules.
 
 * captcha.js - used to generate the captcha images using Jimp module. This is used by Captcha module to display captcha for authorization etc.
-* database.js - used for database connection and queries
+* [database.js](/xtremespb/zoia/wiki/Core-API:-Database) - used for database connection and queries
 * i18n.js - used as internationalization module (i18n-2) proxy
 * mailer.js - used as Nodemailer proxy which is allowing you to send mails
 * module.js - provides several helper methods for modules
