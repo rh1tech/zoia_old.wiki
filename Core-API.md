@@ -7,7 +7,7 @@ Those modules are actively used in modules provided by default and could be also
 * mailer.js - used as Nodemailer proxy which is allowing you to send mails
 * module.js - provides several helper methods for modules
 * panel.js - used to generate the Administration panel template code
-* render.js - used to render the HTML template for modules
+* [render.js](/xtremespb/zoia/wiki/Core-API:-Render) - used to render the HTML template for modules
 * validation.js - contains several form and variable validation tasks
 
 All other core modules (errors.js, preroutes.js etc.) are used internally and should not be touched.
