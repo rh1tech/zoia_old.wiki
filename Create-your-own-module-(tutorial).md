@@ -277,3 +277,37 @@ module.exports = function(app) {
     };
 };
 ```
+
+* Modify your `module.js` file as following: 
+
+```javascript
+module.exports = function(app) {
+    const path = require('path');
+    // Load the API
+    const api = require(path.join(__dirname, 'api.js'))(app);
+    // Load the Backend
+    const backend = require(path.join(__dirname, 'backend.js'))(app);
+    // Return the data
+    return {
+        // We've got some API
+        api: {
+            // Prefix to use, currently: /api/example
+            prefix: '/example',
+            // Export the API routes
+            routes: api.routes
+        },
+        // We've got a Backend
+        backend: {
+            prefix: '/example',
+            routes: backend.routes,
+            info: backend.info
+        }
+    };
+};
+```
+
+* Now, go to the following URL:
+
+`http://127.0.0.1:3000/admin/example`
+
+* You should now see the expected backend page for your Example module. The module will also be listed in the Navigation area.
