@@ -114,3 +114,87 @@ module.exports = function(app) {
     };
 };
 ```
+
+* The next step is to create paste the following code to the `module.js` file within your `./modules/example` folder:
+
+```javascript
+module.exports = function(app) {
+    const path = require('path');
+    // Load the API
+    const api = require(path.join(__dirname, 'api.js'))(app);
+    // Return the data
+    return {
+        // We've got some API
+        api: {
+            // Prefix to use, currently: /api/example
+            prefix: '/example',
+            // Export the API routes
+            routes: api.routes
+        }
+    };
+};
+```
+
+* You are ready to test! Let's start up the Zoia and check the following URL (let's assume you're not authorized yet):
+
+`http://127.0.0.1:3000/api/example/email?username=admin`
+
+* The response should be as following (which means "no success"):
+
+`{status:0}`
+
+* Now, let's authorize as an admin and open up the same URL once again. You shall get the following JSON as response:
+
+`{"status":1,"email":"info@example.com"}`
+
+* You may also create another routes which won't require authorization or won't require Administrator to function. Let's assume that any authorized user may get his own status from database. Paste the following code after the `email` function in `api.js` file:
+
+```javascript
+    const mystatus = async(req, res) => {
+        // We will return JSON here
+        res.contentType('application/json');
+        // If not authorized (status<1), reject
+        if (!Module.isAuthorized(req)) {
+            return res.send(JSON.stringify({
+                status: 0
+            }));
+        }
+        try {
+            // Get data from database (username = current username authorized)
+            const items = await db.collection('users').find({ username: req.session.auth.username }).toArray();
+            // If there're no items, let's return an error
+            if (!items || !items.length) {
+                throw new Error('No e-mail address found');
+            }
+            // Make data hash...
+            let data = {
+                status: 1,
+                userStatus: items[0].status
+            };
+            // ...and return it back
+            res.send(JSON.stringify(data));
+        } catch (e) {
+            // Log the error occured
+            log.error(e);
+            // Send the error back to user
+            res.send(JSON.stringify({
+                status: 0,
+                error: e.message
+            }));
+        }
+    };
+```
+
+* Create the new route for `mystatus` function:
+
+```javascript
+router.get('/mystatus', mystatus);
+```
+
+* Restart Zoia and open up the following URL:
+
+`http://127.0.0.1:3000/api/example/mystatus`
+
+* You should get the following response (logged as `admin` user for example):
+
+`{"status":1,"userStatus":2}`
