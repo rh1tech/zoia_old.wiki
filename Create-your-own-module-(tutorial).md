@@ -5,7 +5,8 @@ To create your own module for Zoia, please follow the steps below.
 * You will also need the following folders within your `example` directory: lang (will contain language files), schemas (will contain validation schemas), static (will contain static files), views (will contain template views).
 * First, let's create the validation scheme for our module (you may create as many as you need). Create a file called `exampleFields.js` in `schemas` directory and paste the following code here:
 
-`((function(vars, global) {
+```javascript
+((function(vars, global) {
     for (let i in vars) {
         global[i] = vars[i];
     }
@@ -33,6 +34,7 @@ To create your own module for Zoia, please follow the steps below.
             }
         };
     }
-}, typeof exports === 'undefined' ? this : exports));`
+}, typeof exports === 'undefined' ? this : exports));
+```
 
 * Then, let's create API for your new module. API should contain all functions available from `/api/example/` URL. Paste the following code as an example
