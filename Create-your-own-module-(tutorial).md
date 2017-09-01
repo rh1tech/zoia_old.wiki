@@ -200,7 +200,7 @@ router.get('/mystatus', mystatus);
 
 `{"status":1,"userStatus":2}`
 
-* Let's start building our backend moduile. First, create the language file (en.json) in your `./modules/example/lang` directory:
+* Let's start building our backend moduile. First, create the language file (`en.json`) within your `./modules/example/lang` directory:
 
 ```javascript
 {
@@ -209,7 +209,71 @@ router.get('/mystatus', mystatus);
 }
 ```
 
-* Now, let's create a simple backend script for your Administration panel. Paste the following code to the `backend.js` file:
+* Next, you will need the `admin.html` file to display as your module backend content. Paste the following code to the `./modules/example/views/admin.html` file:
+
+```html
+<h1 id="zoiaDashboardHeader">{{ i18n.__(locale, 'title') }}</h1>
+<p>{{ i18n.__(locale, 'Up and running.') }}</p>
+```
+
+* Note the strings like `{{ i18n.__(locale, 'title') }}`. The corresponding strings from your language files (e.g. `en.json`) will be used.
+* Now, let's create a simple backend script for your Administration panel. Paste the following code to the `./example/backend.js` file:
 
 ```javascript
+// Define module ID (should be unique)
+const moduleId = 'example';
+// Define module URL
+const moduleURL = '/admin/example';
+const path = require('path');
+const Module = require(path.join(__dirname, '..', '..', 'core', 'module.js'));
+const Router = require('co-router');
+const config = require(path.join(__dirname, '..', '..', 'etc', 'config.js'));
+module.exports = function(app) {
+    // We will need internationalization module here
+    const i18n = new(require(path.join(__dirname, '..', '..', 'core', 'i18n.js')))(path.join(__dirname, 'lang'), app);
+    // Panel core module for HTML rendering
+    const panel = new(require(path.join(__dirname, '..', '..', 'core', 'panel.js')))(app);
+    // Main rendering module
+    const render = new(require(path.join(__dirname, '..', '..', 'core', 'render.js')))(path.join(__dirname, 'views'), app);
+    const example = async(req, res, next) => {
+        try {
+            // If not authorized, let's redirect to the login page
+            if (!Module.isAuthorizedAdmin(req)) {
+                // Logout (to avoid redirection loops)
+                Module.logout(req);
+                return res.redirect(303, '/auth?redirect=' + moduleURL + '&rnd=' + Math.random().toString().replace('.', ''));
+            }
+            // Get current locale
+            const locale = req.session.currentLocale;
+            // Let's render admin.html from views folder
+            let html = await render.file('admin.html', {
+                i18n: i18n.get(),
+                config: config,
+                locale: locale
+            });
+            res.send(await panel.html(req, moduleId, i18n.get().__(locale, 'title'), html));
+        } catch (e) {
+            next(new Error(e.message));
+        }
+    };
+    let router = Router();
+    // Export the backend function as a route
+    router.get('/', example);
+    // Return
+    return {
+        // ... our routes
+        routes: router,
+        // ... module information:
+        info: {
+            // 1. Unique module ID
+            id: moduleId,
+            // 2. Module backend URL
+            url: moduleURL,
+            // 3. Module title
+            title: Module.getTitles(i18n),
+            // 4. Module icon (optional): https://getuikit.com/docs/icon
+            icon: 'cog'
+        }
+    };
+};
 ```
