@@ -57,7 +57,7 @@ module.exports = function(app) {
     const log = app.get('log');
     // Load database instance
     const db = app.get('db');
-
+    // This is /api/example/email route
     const email = async(req, res) => {
         // We will return JSON here
         res.contentType('application/json');
@@ -150,6 +150,7 @@ module.exports = function(app) {
 * You may also create another routes which won't require authorization or won't require Administrator to function. Let's assume that any authorized user may get his own status from database. Paste the following code after the `email` function in `api.js` file:
 
 ```javascript
+    // This is /api/example/mystatus route
     const mystatus = async(req, res) => {
         // We will return JSON here
         res.contentType('application/json');
@@ -198,3 +199,17 @@ router.get('/mystatus', mystatus);
 * You should get the following response (logged as `admin` user for example):
 
 `{"status":1,"userStatus":2}`
+
+* Let's start building our backend moduile. First, create the language file (en.json) in your `./modules/example/lang` directory:
+
+```javascript
+{
+	"title": "Example module",
+	"Up and running.": "Up and running."
+}
+```
+
+* Now, let's create a simple backend script for your Administration panel. Paste the following code to the `backend.js` file:
+
+```javascript
+```
