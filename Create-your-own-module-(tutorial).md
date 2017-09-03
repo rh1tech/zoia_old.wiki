@@ -1,9 +1,14 @@
 To create your own module for Zoia, please follow the steps below.
 
+## Common steps
+
 * Create your module directory within `./modules` folder, e.g. `./modules/example`
 * In the following example we will create both API, frontend and backend modules, and filters. Therefore, you will need to create the following file structure within your `example` folder: `module.js`, `api.js`, `backend.js`, `frontend.js`, `install.js`.
 * You will also need the following folders within your `example` directory: lang (will contain language files), schemas (will contain validation schema), static (will contain static files), views (will contain template views).
-* First, let's create the validation scheme for our module (you may create as many as you need). Create a file called `exampleFields.js` in `schemas` directory and paste the following code here:
+
+## Validation schemas
+
+* First, let's create the validation schema for our module (you may create as many as you need). Create a file called `exampleFields.js` in `schemas` directory and paste the following code here:
 
 ```javascript
 ((function(vars, global) {
@@ -36,6 +41,8 @@ To create your own module for Zoia, please follow the steps below.
     }
 }, typeof exports === 'undefined' ? this : exports));
 ```
+
+## API
 
 * Then, let's create API for your new module. API should contain all functions available from `/api/example/` URL. Paste the following code as an example:
 
@@ -199,6 +206,8 @@ router.get('/mystatus', mystatus);
 
 `{"status":1,"userStatus":2}`
 
+## Backend
+
 * Let's start building our backend module. First, create the language file (`en.json`) within your `./modules/example/lang` directory:
 
 ```javascript
@@ -312,6 +321,9 @@ module.exports = function(app) {
 `http://127.0.0.1:3000/admin/example`
 
 * You should now see the expected backend page for your Example module. The module will also be listed in the Navigation area.
+
+## Frontend
+
 * The next step is to create the frontend module. First, create a file called `frontend.js` within your `./modules/example` folder and paste the following content:
 
 ```javascript
