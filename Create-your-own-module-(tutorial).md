@@ -1,8 +1,8 @@
 To create your own module for Zoia, please follow the steps below.
 
 * Create your module directory within `./modules` folder, e.g. `./modules/example`
-* In the following example we will create both API, frontend and backend modules, and filters. Therefore, you will need to create the following file structure within your `example` folder: module.js, api.js, backend.js, frontend.js, install.js.
-* You will also need the following folders within your `example` directory: lang (will contain language files), schemas (will contain validation schemas), static (will contain static files), views (will contain template views).
+* In the following example we will create both API, frontend and backend modules, and filters. Therefore, you will need to create the following file structure within your `example` folder: `module.js`, `api.js`, `backend.js`, `frontend.js`, `install.js`.
+* You will also need the following folders within your `example` directory: lang (will contain language files), schemas (will contain validation schema), static (will contain static files), views (will contain template views).
 * First, let's create the validation scheme for our module (you may create as many as you need). Create a file called `exampleFields.js` in `schemas` directory and paste the following code here:
 
 ```javascript
@@ -51,7 +51,6 @@ const Router = require('co-router');
 // const config = require(path.join(__dirname, '..', '..', 'etc', 'config.js'));
 // Load example validation scheme
 const exampleFields = require(path.join(__dirname, 'schemas', 'exampleFields.js'));
-
 module.exports = function(app) {
     // Load logging module (https://www.npmjs.com/package/loglevel)
     const log = app.get('log');
@@ -200,12 +199,14 @@ router.get('/mystatus', mystatus);
 
 `{"status":1,"userStatus":2}`
 
-* Let's start building our backend moduile. First, create the language file (`en.json`) within your `./modules/example/lang` directory:
+* Let's start building our backend module. First, create the language file (`en.json`) within your `./modules/example/lang` directory:
 
 ```javascript
 {
 	"title": "Example module",
-	"Up and running.": "Up and running."
+	"Up and running.": "Up and running.",
+	"Example module": "Example module",
+	"It works!": "It works!"
 }
 ```
 
@@ -311,3 +312,49 @@ module.exports = function(app) {
 `http://127.0.0.1:3000/admin/example`
 
 * You should now see the expected backend page for your Example module. The module will also be listed in the Navigation area.
+* The next step is to create the frontend module. First, create a file called `frontend.js` within your `./modules/example` folder and paste the following content:
+
+```javascript
+const path = require('path');
+const config = require(path.join(__dirname, '..', '..', 'etc', 'config.js'));
+const Router = require('co-router');
+module.exports = function(app) {
+    const i18n = new(require(path.join(__dirname, '..', '..', 'core', 'i18n.js')))(path.join(__dirname, 'lang'), app);
+    const render = new(require(path.join(__dirname, '..', '..', 'core', 'render.js')))(path.join(__dirname, '..', '..', 'views'), app);
+    const content = async(req, res) => {
+        // Get default locale
+        let locale = config.i18n.locales[0];
+        // Override default locale?
+        if (req.session && req.session.currentLocale) {
+            locale = req.session.currentLocale;
+        }
+        // Set filters
+        const filters = app.get('templateFilters');
+        render.setFilters(filters);
+        // Render example HTML
+        let html = await render.template(req, i18n, locale, i18n.get().__(locale, 'Example module'), {
+            content: i18n.get().__(locale, 'It works!'),
+            keywords: '',
+            description: ''
+        });
+        // Send to browser
+        return res.send(html);
+    };
+    let router = Router();
+    // Let's use example route
+    router.get('/', content);
+    // Return data...
+    return {
+        // ...routes
+        routes: router,
+        // ...no filters yet
+        filters: {}
+    };
+};
+```
+
+* Restart Zoia and open up the following URL:
+
+`http://127.0.0.1:3000/example`
+
+* You should see 'It works! as page content (your default template will be rendered).
