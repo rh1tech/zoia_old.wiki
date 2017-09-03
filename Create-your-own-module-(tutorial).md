@@ -406,3 +406,27 @@ module.exports = function(app) {
 `http://127.0.0.1:3000/example`
 
 * You should see 'It works! as page content (your default template will be rendered).
+
+## Installation script
+
+Each module **should** contain an installation script for first-time installation and/or upgrade.
+
+The empty installation script (`install.js`) needs to export a function and should look like this:
+
+```javascript
+module.exports = function() {};
+```
+
+In the installation script, you will have an access to the configuration and database objects. You may use the following code as a template:
+
+```javascript
+module.exports = function(data) {
+    return async() => {
+        const db = data.db;
+        const config = data.config;
+        // Do something, use async-style coding here
+    }
+};
+```
+
+Refer to Pages module installer as an example on what you can do there.
