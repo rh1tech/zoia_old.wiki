@@ -81,6 +81,8 @@ return {
 
 * Create a new page in Administration Panel / Pages (with a `test` name for example) and paste the following code to get data from your Async filter:
 
-`[[Hello world!|It's just a test|filter1]]`
+```html
+[[Hello world!|It's just a test|filter1]]
+```
 
 * Go to the page you've just created: `http://127.0.0.1:3000/test`. You should see the output from both of your filters.
