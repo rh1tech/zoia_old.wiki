@@ -12,7 +12,7 @@ The following variables are used by Zoia:
 
 Templates must be located inside of `./views` folder. Each module may also contain it's own `views` folder to render a part of site's template or even a whole HTML when needed.
 
-Zoia is using [https://getuikit.com/](Uikit 3) as CSS framework. It's pre-compiled and uses the following prefixes:
+Zoia is using [https://getuikit.com/](Uikit) version 3 (beta) as CSS framework. It's pre-compiled and uses the following prefixes:
 
 * **za-** for CSS
 * **$zUI** for JavaScript
