@@ -3,7 +3,7 @@ To create your own module for Zoia, please follow the steps below.
 ## Common steps
 
 * Create your module directory within `./modules` folder, e.g. `./modules/example`
-* In the following example we will create both API, frontend and backend modules, and filters. Therefore, you will need to create the following file structure within your `example` folder: `module.js`, `api.js`, `backend.js`, `frontend.js`, `install.js`.
+* In the following example we will create API, frontend and backend modules, and filters. Therefore, you will need to create the following file structure within your `example` folder: `module.js`, `api.js`, `backend.js`, `frontend.js`, `install.js`.
 * You will also need the following folders within your `example` directory: lang (will contain language files), schemas (will contain validation schema), static (will contain static files), views (will contain template views).
 
 ## Validation schemas
@@ -121,7 +121,7 @@ module.exports = function(app) {
 };
 ```
 
-* The next step is to create paste the following code to the `module.js` file within your `./modules/example` folder:
+* The next step is to paste the following code into the `module.js` file within your `./modules/example` folder:
 
 ```javascript
 module.exports = function(app) {
@@ -145,7 +145,7 @@ module.exports = function(app) {
 
 `http://127.0.0.1:3000/api/example/email?username=admin`
 
-* The response should be as following (which means "no success"):
+* The response should be as follows (which means "no success"):
 
 `{status:0}`
 
@@ -153,7 +153,7 @@ module.exports = function(app) {
 
 `{"status":1,"email":"info@example.com"}`
 
-* You may also create another routes which won't require authorization or won't require Administrator to function. Let's assume that any authorized user may get his own status from database. Paste the following code after the `email` function in `api.js` file:
+* You may also create other routes which won't require authorization or won't require Administrator to function. Let's assume that any authorized user may get his own status from database. Paste the following code after the `email` function in `api.js` file:
 
 ```javascript
     // This is /api/example/mystatus route
@@ -202,7 +202,7 @@ router.get('/mystatus', mystatus);
 
 `http://127.0.0.1:3000/api/example/mystatus`
 
-* You should get the following response (logged as `admin` user for example):
+* You should get the following response (logged in as `admin` user for example):
 
 `{"status":1,"userStatus":2}`
 
@@ -429,4 +429,4 @@ module.exports = function(data) {
 };
 ```
 
-Refer to Pages module installer as an example on what you can do there.
+Refer to Pages module installer as an example of what you can do there.
