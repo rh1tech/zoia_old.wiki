@@ -1,5 +1,7 @@
 To create your own module for Zoia, please follow the steps below.
 
+Example module is available [for download](https://github.com/xtremespb/zoia/releases/download/docs/example.zip).
+
 ## Common steps
 
 * Create your module directory within `./modules` folder, e.g. `./modules/example`
