@@ -69,7 +69,7 @@ module.exports = function(app) {
     const email = async(req, res) => {
         // We will return JSON here
         res.contentType('application/json');
-        // If not authorized as admin (status=2), reject
+        // If not authorized as admin (member of admin group), reject
         if (!Module.isAuthorizedAdmin(req)) {
             return res.send(JSON.stringify({
                 status: 0
@@ -206,7 +206,7 @@ router.get('/mystatus', mystatus);
 
 * You should get the following response (logged in as `admin` user for example):
 
-`{"status":1,"userStatus":2}`
+`{"status":1,"userStatus":1}`
 
 ## Backend
 
