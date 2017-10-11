@@ -4,7 +4,7 @@ You can use the Docker image to run Zoia:
 docker pull mongo:latest
 docker pull xtremespb/zoia:latest
 docker run -d --name mongo mongo
-docker run -p 3000:3000 -d --name zoia --link=mongo:mongo zoia
+docker run -p 3000:3000 -d --name zoia --link=mongo:mongo xtremespb/zoia
 docker exec -it zoia node /usr/local/zoia/bin/install.js
 ```
 
