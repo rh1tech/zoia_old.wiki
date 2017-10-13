@@ -57,7 +57,7 @@ const validation = new(require(path.join(__dirname, '..', '..', 'core', 'validat
 // Use co-router instead of router to support async functions
 const Router = require('co-router');
 // Load configuration file when required
-// const config = require(path.join(__dirname, '..', '..', 'etc', 'config.js'));
+// const config = require(path.join(__dirname, '..', '..', 'core', 'config.js'));
 // Load example validation scheme
 const exampleFields = require(path.join(__dirname, 'schemas', 'exampleFields.js'));
 module.exports = function(app) {
@@ -239,7 +239,7 @@ const moduleURL = '/admin/example';
 const path = require('path');
 const Module = require(path.join(__dirname, '..', '..', 'core', 'module.js'));
 const Router = require('co-router');
-const config = require(path.join(__dirname, '..', '..', 'etc', 'config.js'));
+const config = require(path.join(__dirname, '..', '..', 'core', 'config.js'));
 module.exports = function(app) {
     // We will need internationalization module here
     const i18n = new(require(path.join(__dirname, '..', '..', 'core', 'i18n.js')))(path.join(__dirname, 'lang'), app);
@@ -330,7 +330,7 @@ module.exports = function(app) {
 
 ```javascript
 const path = require('path');
-const config = require(path.join(__dirname, '..', '..', 'etc', 'config.js'));
+const config = require(path.join(__dirname, '..', '..', 'core', 'config.js'));
 const Router = require('co-router');
 module.exports = function(app) {
     const i18n = new(require(path.join(__dirname, '..', '..', 'core', 'i18n.js')))(path.join(__dirname, 'lang'), app);
