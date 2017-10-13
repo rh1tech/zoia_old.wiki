@@ -36,7 +36,7 @@ Get your copy of Zoia from Github repository:
 git clone https://github.com/xtremespb/zoia.git
 ```
 
-Modify the configuration files (config.js and website.js) to match your server settings. Don't forget to modify MongoDB settings and to set the salt. Then install the missing NPM modules and run the installer:
+Modify the configuration files (config.json and website.json) to match your server settings. Don't forget to modify MongoDB settings. Then install the missing NPM modules and run the installer:
 
 ```bash
 npm install && npm run config && npm run install
