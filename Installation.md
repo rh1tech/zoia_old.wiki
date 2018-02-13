@@ -20,7 +20,7 @@ Then, you will need to create a directory for Zoia and run the download script (
 ```
 mkdir /var/www/zoia && chdir /var/www/zoia
 wget -q -O - https://xtremespb.github.io/zoia/zoia_download | bash
-npm run config && npm run install && npm run webserver
+npm run zoia_config && npm run zoia_install && npm run zoia_webserver
 ```
 
 `zoia_download` will download and extract the latest Zoia release from GitHub and then run `npm install` to install all required NPM packages for you.
