@@ -39,13 +39,13 @@ git clone https://github.com/xtremespb/zoia.git
 Modify the configuration files (config.json and website.json) to match your server settings. Don't forget to modify MongoDB settings. Then install the missing NPM modules and run the installer:
 
 ```bash
-npm install && npm run config && npm run install
+npm install && npm run zoia_config && npm run zoia_install
 ```
 
 Run the Zoia web server:
 
 ```bash
-npm run webserver
+npm run zoia_webserver
 ```
 
 Default address for Zoia webserver is http://127.0.0.1:3000/. You may also login to Administrator panel by opening the URL: http://127.0.0.1:3000/admin/ (default username and password is admin/admin).
